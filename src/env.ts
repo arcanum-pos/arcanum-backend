@@ -51,6 +51,11 @@ export interface Env {
   // The bootstrapper's bearer key for POST /internal/demo-orgs. Unset = the
   // endpoint refuses everything.
   BOOTSTRAP_API_KEY?: string;
+  // The installer's key for GET /internal/activity (installer-activity.ts):
+  // is the installation quiet enough for an automatic update? The same value
+  // as arcanum-bff's INSTALLER_INTERNAL_KEY; the installer generates it.
+  // Unset (older installations) = the route doesn't exist.
+  INSTALLER_INTERNAL_KEY?: string;
   // The issuer of the installation's login provider: what every member's
   // (issuer, sub) belongs to (invites, demo orgs). The bff signs people in
   // (MAIL.md decision 6); the client id and secret below are only for

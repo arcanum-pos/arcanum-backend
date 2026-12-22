@@ -36,6 +36,7 @@ import { dispatchCatalogImportRoute } from './catalog-import';
 import { dispatchReportsRoute } from './reports';
 import { dispatchOrgTransferRoute } from './org-transfer';
 import { dispatchDemoOrgsRoute } from './demo-orgs';
+import { dispatchInstallerActivityRoute } from './installer-activity';
 import { dispatchSelfOrderRoute } from './self-order';
 import { dispatchPrintingRoute, dispatchPublicPrintRoute } from './printing';
 import { dispatchPrepTicketsRoute } from './prep-tickets';
@@ -130,6 +131,9 @@ export default {
       if (url.pathname.startsWith('/internal/')) {
         const demoResponse = await dispatchDemoOrgsRoute(request, env, url.pathname);
         if (demoResponse) return demoResponse;
+        // The installer's quiet check before an automatic update (X-Installer-Key).
+        const activityResponse = await dispatchInstallerActivityRoute(request, env, url.pathname);
+        if (activityResponse) return activityResponse;
       }
 
       // Self-ordering guests (not signed in) — arcanum-bff's /api/public/*.

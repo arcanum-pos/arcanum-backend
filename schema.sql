@@ -1409,6 +1409,10 @@ CREATE TABLE IF NOT EXISTS sync_invites (
   org_id TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_sync_links_key_hash ON sync_links(key_hash);
+-- Automatic updates: the installer's quiet check, GET /internal/activity (migration 0056).
+CREATE INDEX IF NOT EXISTS idx_shifts_status ON shifts(status);
+CREATE INDEX IF NOT EXISTS idx_orders_submitted_at ON orders(submitted_at);
+CREATE INDEX IF NOT EXISTS idx_charges_created_at ON charges(created_at);
 -- A replica org is read-only (the guard triggers below) except for the sync
 -- itself, which puts its org here as the first statement of its batch and
 -- takes it out as the last: only inside that transaction is it present.
@@ -1953,3 +1957,4 @@ INSERT OR IGNORE INTO d1_migrations (name) VALUES ('0052_split_count.sql');
 INSERT OR IGNORE INTO d1_migrations (name) VALUES ('0053_sync_outbox.sql');
 INSERT OR IGNORE INTO d1_migrations (name) VALUES ('0054_sync_replica.sql');
 INSERT OR IGNORE INTO d1_migrations (name) VALUES ('0055_sync_warning.sql');
+INSERT OR IGNORE INTO d1_migrations (name) VALUES ('0056_activity_indexes.sql');

@@ -38,17 +38,10 @@ import { orgCreationMode } from './organizations/org-creation';
 import { demoExpiresAt, demoLifetimeHours, demoMaxLive } from './organizations/demo';
 import { toLocale, type Locale } from './organizations/locale';
 import { issuePairingCode } from './devices';
+import { sameKey } from './keys';
 import { exampleMenuRows, exampleMenuStatements, t } from './organizations/example-menu';
 
 // Constant-time, so the key can't be guessed byte by byte from timings.
-function sameKey(given: string, expected: string): boolean {
-  const a = new TextEncoder().encode(given);
-  const b = new TextEncoder().encode(expected);
-  let diff = a.length ^ b.length;
-  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a[i] ?? 0) ^ (b[i] ?? 0);
-  return diff === 0;
-}
-
 function hasBootstrapKey(request: Request, env: Env): boolean {
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';

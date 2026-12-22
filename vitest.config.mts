@@ -88,6 +88,8 @@ export default defineConfig({
                 // blank them so tests always go through the stub bindings below.
                 DEVICEHUB_LOCAL_URL: '',
                 MAILER_LOCAL_URL: '',
+                // Unset as on older installations; test/installer-activity.test.ts passes its own.
+                INSTALLER_INTERNAL_KEY: '',
                 // The tests' installation is a box (node.ts sets it); the cloud in test/sync-push.test.ts blanks it.
                 SYNC_SENDER: '1',
               },

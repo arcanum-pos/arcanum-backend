@@ -34,3 +34,8 @@ ORG_CREATION=admins
 # Bearer key for POST /internal/demo-orgs (the bootstrapper's demo orgs; only
 # with ORG_CREATION=internal) — see src/demo-orgs.ts. Unset = refused.
 BOOTSTRAP_API_KEY=
+
+# The installer's key for GET /internal/activity (its quiet check before an
+# automatic update) - see src/installer-activity.ts. Same value as
+# arcanum-bff's INSTALLER_INTERNAL_KEY. Unset = the route doesn't exist.
+INSTALLER_INTERNAL_KEY=
