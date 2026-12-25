@@ -1,4 +1,4 @@
-# tresjr-backend — payments, organisations, tabs and the rest of the API,
+# arcanum-backend — payments, organisations, tabs and the rest of the API,
 # self-hosted (SELF_HOSTING.md). The same code as the Cloudflare Worker,
 # bundled for Node (npm run build:node). `node dist/node.mjs migrate` brings
 # its database up to date (the installer runs it as a Job before a rollout).
@@ -20,7 +20,7 @@ RUN npm run build:node
 FROM gcr.io/distroless/nodejs24-debian13@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
 LABEL org.opencontainers.image.source="https://github.com/arcanum-pos/arcanum-backend" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-      org.opencontainers.image.description="tresjr backend — payments, organisations, tabs and the API"
+      org.opencontainers.image.description="arcanum backend — payments, organisations, tabs and the API"
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080
 COPY --from=build --chown=1000:1000 /data /data

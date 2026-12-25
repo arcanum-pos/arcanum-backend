@@ -8,9 +8,9 @@
 //   --backup-as <version>     the database files copied aside first, for a rollback
 //   --restore-from <version>  a rollback: that version's copy put back first
 // With compose (the installer's compose mode, SELF_HOSTING.md) there's no
-// step before the container starts: TRESJR_MIGRATE=1 makes `node dist/node.mjs`
-// do all of it as it starts — TRESJR_VERSION (copied aside before it) or
-// TRESJR_RESTORE_FROM, then the migration and --reset-login — and then serve.
+// step before the container starts: ARCANUM_MIGRATE=1 makes `node dist/node.mjs`
+// do all of it as it starts — ARCANUM_VERSION (copied aside before it) or
+// ARCANUM_RESTORE_FROM, then the migration and --reset-login — and then serve.
 import { backupDatabase, databasePath, migrateDatabase, openDatabase, resetDefaultLogin, restoreDatabase, start } from './node';
 
 const option = (name: string) => {
@@ -37,6 +37,6 @@ function migrateNow(restoreFrom: string | undefined, backupAs: string | undefine
 if (process.argv[2] === 'migrate') {
   migrateNow(option('--restore-from'), option('--backup-as'), process.argv.includes('--reset-login'));
 } else {
-  if (process.env.TRESJR_MIGRATE === '1') migrateNow(process.env.TRESJR_RESTORE_FROM || undefined, process.env.TRESJR_VERSION || undefined, true);
+  if (process.env.ARCANUM_MIGRATE === '1') migrateNow(process.env.ARCANUM_RESTORE_FROM || undefined, process.env.ARCANUM_VERSION || undefined, true);
   start();
 }
